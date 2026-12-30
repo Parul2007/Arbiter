@@ -400,7 +400,7 @@ def large_diff(filler_functions: int = 60) -> tuple[str, list[tuple[str, str, in
             for i in range(filler_functions)
         ]
         before = round(filler_functions * index / (len(chosen) - 1))
-        new_path = f"big/{name}.py"
+        new_path = f"shop/part_{index + 1:02}.py"  # says nothing about the problem inside
         body = code.strip("\n").splitlines()
         cut = next((i for i, line in enumerate(body) if line and not line.startswith(("import", "from"))), 0)
         text = "\n\n\n".join(["\n".join(body[:cut]).rstrip(), *filler[:before], "\n".join(body[cut:]), *filler[before:]]).strip() + "\n"

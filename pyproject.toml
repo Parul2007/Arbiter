@@ -35,6 +35,7 @@ select = ["E", "F", "I", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff.lint.per-file-ignores]
 "benchmarks/*" = ["E501"]
