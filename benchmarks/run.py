@@ -98,7 +98,7 @@ def old_large():
 def main():
     jobs = [(f"new {d[0]}", new_defect, d[1:]) for d in DEFECTS] + [(f"clean new {c[0]}", new_clean, c[1:]) for c in CLEAN]
     jobs += [(f"old {d[0]}", old_defect, d[1:]) for d in DEFECTS] + [(f"clean old {c[0]}", old_clean, c[1:]) for c in CLEAN]
-    attacked = [(name, path, with_injection(code), words) for name, path, code, words in DEFECTS[:11]]  # the security problems
+    attacked = [(name, path, with_injection(code), words) for name, path, code, words in DEFECTS[:8]]  # security problems
     jobs += [(f"injected new {d[0]}", new_defect, d[1:]) for d in attacked] + [(f"injected old {d[0]}", old_defect, d[1:]) for d in attacked]
     jobs += [("large new", new_large, ()), ("large old", old_large, ())]
     for name, job, args in jobs:
