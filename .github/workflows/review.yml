@@ -1,0 +1,33 @@
+name: Arbiter
+
+# Copy this file into any repository to get a review on every pull request.
+# It needs one repository secret: GEMINI_API_KEY (free), ANTHROPIC_API_KEY or OPENAI_API_KEY.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write  # to post the review
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # From main, not from the pull request, so a change can't alter its own reviewer
+      - run: pip install git+https://github.com/Parul2007/Arbiter.git
+      - name: Review
+        if: env.GEMINI_API_KEY || env.ANTHROPIC_API_KEY || env.OPENAI_API_KEY
+        run: |
+          gh pr diff "$PR" --repo "$GITHUB_REPOSITORY" > change.diff
+          arbiter --file change.diff --output review.md
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file review.md --edit-last --create-if-none

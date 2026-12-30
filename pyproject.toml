@@ -1,15 +1,40 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "arbiter"
-version = "0.1.0"
+name = "arbiter-review"
+version = "1.0.0"
+description = "Reviews code changes with a team of AI reviewers that check each other's work."
+readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "langchain-anthropic>=1.0",
+    "langchain-core>=1.0",
+    "langchain-openai>=1.0",
+    "langgraph>=1.0",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-arbiter = "src.cli:main"
+arbiter = "arbiter.cli:main"
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["src*", "evals*", "examples*", "arbiter*"]
+include = ["arbiter*"]
+
+[tool.ruff]
+line-length = 160
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"benchmarks/*" = ["E501"]

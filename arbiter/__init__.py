@@ -1,9 +1,5 @@
-"""Arbiter: Autonomous code intelligence library.
+"""Arbiter: a team of AI reviewers for code changes."""
 
-Public API:
-    run_review(code_diff, file_paths) -> str
-"""
+from arbiter.graph import Review, review_diff
 
-from src.main import run_review
-
-__all__ = ["run_review"]
+__all__ = ["Review", "review_diff"]

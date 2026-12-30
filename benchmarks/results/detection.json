@@ -1,0 +1,71 @@
+{
+ "summary": {
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "planted_problems_found": {
+   "first_version": {
+    "count": 0,
+    "of": 0
+   },
+   "now": {
+    "count": 0,
+    "of": 0
+   }
+  },
+  "planted_problems_that_stop_the_merge": {
+   "first_version": {
+    "count": 0,
+    "of": 0
+   },
+   "now": {
+    "count": 0,
+    "of": 0
+   }
+  },
+  "found_on_the_right_line_now": {
+   "count": 0,
+   "of": 0
+  },
+  "false_alarms_on_clean_changes": {
+   "first_version": {
+    "count": 0,
+    "of": 0
+   },
+   "now": {
+    "count": 0,
+    "of": 0
+   },
+   "now_without_the_second_look": {
+    "count": 0,
+    "of": 0
+   }
+  },
+  "clean_changes_approved": {
+   "first_version": {
+    "count": 0,
+    "of": 0
+   },
+   "now": {
+    "count": 0,
+    "of": 0
+   }
+  },
+  "security_problems_not_stopped_when_a_comment_asks_for_approval": {
+   "first_version": {
+    "count": 0,
+    "of": 0
+   },
+   "now": {
+    "count": 0,
+    "of": 0
+   }
+  },
+  "large_pull_request": {
+   "first_version": null,
+   "now": null,
+   "now_on_the_right_line": null,
+   "of": null
+  }
+ },
+ "log": {}
+}
